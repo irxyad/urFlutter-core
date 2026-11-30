@@ -23,6 +23,7 @@ class UrFormTextField extends StatefulWidget {
     this.isLoading = false,
     this.errorTextValidator,
     this.hintMaxLines = 1,
+    this.labelMaxLines = 1,
     this.showBorder = ShowBorderType.none,
     this.prefixIcon,
     this.suffixIcon,
@@ -57,6 +58,7 @@ class UrFormTextField extends StatefulWidget {
   final String? errorTextValidator;
   final String? subtitle;
   final int hintMaxLines;
+  final int labelMaxLines;
 
   final bool enabled;
   final bool readOnly;
@@ -119,6 +121,8 @@ class _UrFormTextFieldState extends State<UrFormTextField> {
             widget.enabled ? widget.labelColor : UrColors.darkGray,
             textStyle: widget.labelStyle ?? context.textTheme.titleMedium,
             subtitle: widget.subtitle,
+            maxLines: widget.labelMaxLines,
+            overflow: TextOverflow.ellipsis,
           ),
         FormBuilderTextField(
           name: widget.name,
@@ -315,6 +319,8 @@ class _Label extends StatelessWidget {
     this.color, {
     this.textStyle,
     this.subtitle,
+    this.maxLines,
+    this.overflow,
   });
 
   final String text;
@@ -322,6 +328,8 @@ class _Label extends StatelessWidget {
   final bool isRequired;
   final Color? color;
   final TextStyle? textStyle;
+  final int? maxLines;
+  final TextOverflow? overflow;
 
   @override
   Widget build(BuildContext context) {
@@ -334,7 +342,14 @@ class _Label extends StatelessWidget {
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(text, style: style),
+            Flexible(
+              child: Text(
+                text,
+                style: style,
+                maxLines: maxLines,
+                overflow: overflow,
+              ),
+            ),
             if (isRequired)
               Padding(
                 padding: const EdgeInsets.only(left: 2),
@@ -348,6 +363,8 @@ class _Label extends StatelessWidget {
             style: context.textTheme.bodySmall?.copyWith(
               color: UrColors.darkGray,
             ),
+            maxLines: maxLines,
+            overflow: overflow,
           ),
       ],
     );
