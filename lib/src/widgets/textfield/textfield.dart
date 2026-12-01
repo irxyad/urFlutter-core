@@ -32,6 +32,7 @@ class UrTextField extends StatelessWidget {
     this.isUnfocusTapOutside = true,
     this.labelStyle,
     this.scrollController,
+    this.labelMaxLines = 1,
   });
 
   final String? label;
@@ -45,6 +46,7 @@ class UrTextField extends StatelessWidget {
   final TextEditingController? controller;
   final int? maxLines;
   final int? minLines;
+  final int labelMaxLines;
 
   final bool enabled;
   final bool filled;
@@ -83,6 +85,8 @@ class UrTextField extends StatelessWidget {
             labelColor ?? context.colorScheme.onSurface,
             textStyle: labelStyle ?? context.textTheme.titleMedium,
             subtitle: subtitle,
+            maxLines: labelMaxLines,
+            overflow: TextOverflow.ellipsis,
           ),
         TextField(
           controller: controller,
@@ -135,6 +139,8 @@ class _Label extends StatelessWidget {
     this.color, {
     this.textStyle,
     this.subtitle,
+    this.maxLines,
+    this.overflow,
   });
 
   final String text;
@@ -142,6 +148,8 @@ class _Label extends StatelessWidget {
   final bool isRequired;
   final Color? color;
   final TextStyle? textStyle;
+  final int? maxLines;
+  final TextOverflow? overflow;
 
   @override
   Widget build(BuildContext context) {
@@ -151,16 +159,20 @@ class _Label extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(text, style: style),
-            if (isRequired)
-              Padding(
-                padding: const EdgeInsets.only(left: 2),
-                child: Text('*', style: style.copyWith(color: Colors.red)),
-              ),
-          ],
+        Text.rich(
+          TextSpan(
+            children: [
+              TextSpan(text: text),
+              if (isRequired)
+                TextSpan(
+                  text: '*',
+                  style: style.copyWith(color: Colors.red),
+                ),
+            ],
+          ),
+          style: style,
+          maxLines: maxLines,
+          overflow: overflow,
         ),
         if (subtitle != null)
           Text(

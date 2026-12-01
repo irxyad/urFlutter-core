@@ -339,23 +339,20 @@ class _Label extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Flexible(
-              child: Text(
-                text,
-                style: style,
-                maxLines: maxLines,
-                overflow: overflow,
-              ),
-            ),
-            if (isRequired)
-              Padding(
-                padding: const EdgeInsets.only(left: 2),
-                child: Text('*', style: style.copyWith(color: Colors.red)),
-              ),
-          ],
+        Text.rich(
+          TextSpan(
+            children: [
+              TextSpan(text: text),
+              if (isRequired)
+                TextSpan(
+                  text: '*',
+                  style: style.copyWith(color: Colors.red),
+                ),
+            ],
+          ),
+          style: style,
+          maxLines: maxLines,
+          overflow: overflow,
         ),
         if (subtitle != null)
           Text(
