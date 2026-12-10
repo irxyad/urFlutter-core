@@ -86,7 +86,6 @@ class UrFormRadioGroup<T> extends StatelessWidget {
             _UrRadioCard<T>(
               option: option,
               selected: option.value == field.value,
-              enabled: enabled,
               hasError: field.hasError,
               errorColor: errorClr,
               borderRadius: borderRadius ?? BorderRadius.circular(14),
@@ -149,7 +148,6 @@ class _UrRadioCard<T> extends StatelessWidget {
   const _UrRadioCard({
     required this.option,
     required this.selected,
-    required this.enabled,
     required this.hasError,
     required this.errorColor,
     required this.borderRadius,
@@ -158,7 +156,6 @@ class _UrRadioCard<T> extends StatelessWidget {
 
   final UrRadioOption<T> option;
   final bool selected;
-  final bool enabled;
   final bool hasError;
   final Color errorColor;
   final BorderRadius borderRadius;
@@ -179,10 +176,10 @@ class _UrRadioCard<T> extends StatelessWidget {
     return Semantics(
       inMutuallyExclusiveGroup: true,
       checked: selected,
-      enabled: enabled,
+      enabled: option.enabled,
       label: option.label,
       child: Opacity(
-        opacity: enabled ? 1 : 0.5,
+        opacity: option.enabled ? 1 : 0.5,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           curve: Curves.easeOut,
@@ -197,7 +194,7 @@ class _UrRadioCard<T> extends StatelessWidget {
             type: MaterialType.transparency,
             child: InkWell(
               borderRadius: borderRadius,
-              onTap: enabled ? onTap : null,
+              onTap: option.enabled ? onTap : null,
               child: Padding(
                 padding: EdgeInsets.symmetric(
                   horizontal: UrDimension.spacing / 1.5,

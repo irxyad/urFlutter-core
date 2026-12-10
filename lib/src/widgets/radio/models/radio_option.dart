@@ -4,6 +4,7 @@ class UrRadioOption<T> {
   const UrRadioOption({
     required this.value,
     required this.label,
+    required this.enabled,
     this.icon,
     this.iconColor,
   });
@@ -12,4 +13,5 @@ class UrRadioOption<T> {
   final String label;
   final IconData? icon;
   final Color? iconColor;
+  final bool enabled;
 }

@@ -27,7 +27,6 @@ class UrRadioGroup<T> extends StatelessWidget {
           (option) => _UrRadioCard<T>(
             option: option,
             selected: option.value == value,
-            enabled: enabled,
             onTap: () => onChanged(option.value),
           ),
         )
@@ -63,13 +62,11 @@ class _UrRadioCard<T> extends StatelessWidget {
   const _UrRadioCard({
     required this.option,
     required this.selected,
-    required this.enabled,
     required this.onTap,
   });
 
   final UrRadioOption<T> option;
   final bool selected;
-  final bool enabled;
   final VoidCallback onTap;
 
   @override
@@ -86,10 +83,10 @@ class _UrRadioCard<T> extends StatelessWidget {
     return Semantics(
       inMutuallyExclusiveGroup: true,
       checked: selected,
-      enabled: enabled,
+      enabled: option.enabled,
       label: option.label,
       child: Opacity(
-        opacity: enabled ? 1 : 0.5,
+        opacity: option.enabled ? 1 : 0.5,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           curve: Curves.easeOut,
@@ -102,7 +99,7 @@ class _UrRadioCard<T> extends StatelessWidget {
             type: MaterialType.transparency,
             child: InkWell(
               borderRadius: BorderRadius.circular(14),
-              onTap: enabled ? onTap : null,
+              onTap: option.enabled ? onTap : null,
               child: Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 14,
